@@ -11,7 +11,7 @@ Every request is stored in the café's own database. Staff call the guest to con
 
 Built with Next.js, TypeScript, plain CSS and Supabase (Postgres and Auth).
 
-**Live requests are off.** Production shows "No booking times available right now." and refuses submissions until the café settles the [launch decisions](#before-launch).
+**Live requests are on.** See [Before launch](#before-launch) for what is left to do.
 
 ## Run it locally
 
@@ -75,7 +75,7 @@ The café needs to decide or confirm:
 Then:
 
 1. Create a hosted Supabase project, turn off sign-ups in its Auth settings, and apply the migrations with `npx supabase db push`.
-2. Set the three `SUPABASE_` variables from `.env.example` on the host. Leave `BOOKING_PREVIEW` unset.
+2. Run `./vercel.sh` to deploy to Vercel. It saves the three `SUPABASE_` values there, from `.env.local` or by asking for them. On another host, set them yourself and leave `BOOKING_PREVIEW` unset.
 3. Live requests are on (`rulesConfirmed: true` in `lib/config.ts`). Set it to `false` to stop taking them.
 4. Add the staff accounts.
 5. Open `/book` in a signed-out browser and check that nothing asks for an account. Some hosts protect new deployments with their own login, which must be off for guests.
