@@ -7,10 +7,14 @@ import {
   formatTime,
   indiaNow,
   isDate,
+  matchesSearch,
   normalisePhone,
   openDates,
   parseBooking,
+  parsePicks,
+  picksFor,
   slotsFor,
+  totals,
 } from "../lib/booking.ts";
 import { BOOKING } from "../lib/config.ts";
 
@@ -87,4 +91,29 @@ test("labels", () => {
   assert.equal(formatTime("12:30"), "12:30 PM");
   assert.equal(formatGuests(1), "1 guest");
   assert.equal(isDate("2028-02-29"), true);
+});
+
+test("totals leave cancelled parties out of expected guests", () => {
+  const rows = [
+    { status: "pending", guest_count: 2 },
+    { status: "confirmed", guest_count: 5 },
+    { status: "cancelled", guest_count: 9 },
+  ] as const;
+  assert.deepEqual(totals([...rows]), { reservations: 3, guests: 7, pending: 1, confirmed: 1 });
+});
+
+test("search finds names and any way of writing a number", () => {
+  const row = { name: "Zoë Rao", phone: "+919000012345" };
+  for (const hit of ["", "zoë", "RAO", "90000 12345", "+91 90000", "090000", "12345"]) assert.ok(matchesSearch(row, hit), hit);
+  for (const miss of ["asha", "99999", "rao 12345"]) assert.ok(!matchesSearch(row, miss), miss);
+});
+
+test("picks", () => {
+  const picks = { vegItem: "Pizza", nonVegItem: "Burger", message: "Hi" };
+  assert.deepEqual(parsePicks({ ...picks, vegItem: " Pizza " }), picks);
+  for (const bad of [null, "x", { ...picks, extra: "" }, { vegItem: "a" }, { ...picks, message: "x".repeat(201) }])
+    assert.equal(parsePicks(bad), null);
+  assert.deepEqual(picksFor(picks, true, false), { vegItem: "Pizza", nonVegItem: "", message: "Hi" });
+  assert.deepEqual(picksFor(picks, false, true), { vegItem: "", nonVegItem: "Burger", message: "Hi" });
+  assert.deepEqual(picksFor(picks, true, true), picks);
 });

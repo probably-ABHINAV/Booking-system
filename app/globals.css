@@ -392,130 +392,26 @@ footer {
   margin-top: 1rem;
 }
 
-/* Staff */
-
-.staff {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 0.75rem max(1.25rem, env(safe-area-inset-right)) 3rem max(1.25rem, env(safe-area-inset-left));
-}
-
-.staff-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.75rem;
-  border-bottom: var(--rule);
-}
-
-.staff h1 {
-  font-size: 2.5rem;
-}
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.25rem;
-  margin-top: 0.5rem;
-}
-
-.filters a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-}
-
-.filters a[aria-current] {
-  font-weight: 700;
-  text-decoration-thickness: 3px;
-}
-
-.date-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.date-filter input,
-.date-filter button,
-.decide button {
-  min-height: 48px;
-  padding: 0 0.75rem;
-  border: 1px solid var(--green);
-  border-radius: 6px;
-  background: var(--paper);
-}
-
-.notice {
-  margin-top: 0.75rem;
-  font-weight: 600;
-}
-
-.requests {
-  margin-top: 1rem;
-  list-style: none;
-}
-
-.requests li {
-  display: grid;
-  gap: 0.35rem;
-  padding: 1rem 0;
-  border-top: var(--rule);
-}
-
-.requests h2 {
-  font-size: 1.25rem;
-  line-height: 1.3;
-  font-variant-numeric: tabular-nums;
-}
-
-.party,
-.guest,
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.75rem;
-  min-width: 0;
+.picks {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 2px dashed var(--green);
   overflow-wrap: anywhere;
 }
 
-.tag {
-  padding: 0 0.5rem;
-  border: 1px solid var(--green);
-  border-radius: 4px;
-  font-weight: 600;
+.picks h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
 }
 
-.guest a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.decide {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.decide button {
-  flex: 1;
-}
-
-.decide .confirm {
-  background: var(--green);
-  color: var(--cream);
-  font-weight: 600;
+.picks p + p {
+  margin-top: 0.25rem;
 }
 
 @media (hover: hover) {
   .choice:not(:disabled):hover,
   .stepper button:not([aria-disabled="true"]):hover,
   .primary:hover,
-  .decide button:hover,
-  .date-filter button:hover,
   .directions:hover {
     box-shadow: inset 0 0 0 1px var(--green), 0 0 0 1px var(--green);
   }
@@ -533,15 +429,13 @@ footer {
 @media (prefers-reduced-motion: no-preference) {
   .choice,
   .stepper button,
-  .primary,
-  .decide button {
+  .primary {
     transition: transform 80ms ease-out;
   }
 
   .choice:not(:disabled):active,
   .stepper button:active,
-  .primary:active,
-  .decide button:active {
+  .primary:active {
     transform: scale(0.97);
   }
 }

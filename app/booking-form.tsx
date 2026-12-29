@@ -16,8 +16,10 @@ import {
   type Booking,
   type Errors,
   type Field,
+  type Picks,
 } from "../lib/booking.ts";
 import { BOOKING, CAFE } from "../lib/config.ts";
+import { OwnersPicks } from "./owners-picks.tsx";
 
 type Saved = Omit<Booking, "name" | "phone"> & { reference: string };
 
@@ -416,9 +418,15 @@ function FieldError({ field, text }: { field: Field; text?: string }) {
 
 function Received({ saved }: { saved: Saved }) {
   const heading = useRef<HTMLHeadingElement>(null);
+  const [picks, setPicks] = useState<Picks | null>(null);
   useEffect(() => {
     heading.current?.focus();
     window.scrollTo(0, 0);
+    // The booking is already saved. If picks can't load, the receipt simply leaves them out.
+    fetch("/api/picks", { signal: AbortSignal.timeout(8000) })
+      .then((response) => (response.ok ? response.json() : null))
+      .then(setPicks)
+      .catch(() => {});
   }, []);
 
   return (
@@ -452,6 +460,7 @@ function Received({ saved }: { saved: Saved }) {
       <a className="directions" href={CAFE.mapUrl} target="_blank" rel="noopener">
         Get directions
       </a>
+      {picks ? <OwnersPicks picks={picks} veg={saved.veg} nonVeg={saved.nonVeg} /> : null}
     </section>
   );
 }

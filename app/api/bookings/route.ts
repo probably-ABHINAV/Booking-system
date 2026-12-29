@@ -1,8 +1,7 @@
 import { checkSlot, parseBooking, type Booking } from "../../../lib/booking.ts";
-import { bookingOpen, guestDb, rateLimited } from "../../../lib/server.ts";
+import { UUID, bookingOpen, guestDb, rateLimited } from "../../../lib/server.ts";
 
 const COLUMNS = "reference, name, phone, guest_count, visit_date, visit_time, veg, non_veg";
-const UUID = /^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$/i;
 
 type Row = {
   reference: string;
@@ -47,10 +46,10 @@ export async function POST(request: Request) {
 
   // A tap before the page's script has loaded posts the plain form. Send it back to the page.
   if (!request.headers.get("content-type")?.startsWith("application/json"))
-    return new Response(null, { status: 303, headers: { Location: "/" } });
+    return new Response(null, { status: 303, headers: { Location: "/book" } });
 
   // Generous, because a whole campus can share one address.
-  if (await rateLimited("book", 30))
+  if (rateLimited(request.headers, "book", 30))
     return reply(429, { error: "Too many tries from this connection. Wait a few minutes, then try again." });
 
   const text = Number(request.headers.get("content-length")) > 4096 ? "" : await request.text();

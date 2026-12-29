@@ -112,7 +112,7 @@ test("a form posted before the script loads keeps details out of the address", a
     body: new URLSearchParams({ name: "Test Guest" }),
   });
   assert.equal(response.status, 303);
-  assert.equal(response.headers.get("location"), "/");
+  assert.equal(response.headers.get("location"), "/book");
 });
 
 let id = "";
@@ -173,8 +173,109 @@ test("staff can only confirm or cancel, and the change persists", async () => {
   assert.ok(data!.updated_at > data!.created_at);
 });
 
-test("the staff page sends strangers to sign in", async () => {
-  const response = await fetch(`${APP}/admin`, { redirect: "manual" });
-  assert.equal(response.status, 307);
-  assert.equal(response.headers.get("location"), "/admin/login");
+const PRIVATE = ["/admin", "/admin?when=upcoming", "/admin/customers", "/admin/picks", "/admin/anything"];
+const open = (path: string, email?: string, headers = {}) =>
+  fetch(`${APP}${path}`, {
+    redirect: "manual",
+    headers: {
+      "X-Forwarded-For": randomUUID(),
+      ...(email ? { Authorization: `Basic ${Buffer.from(`${email}:${password}`).toString("base64")}` } : {}),
+      ...headers,
+    },
+  });
+
+test("private pages refuse strangers and people without the staff role", async () => {
+  for (const path of [...PRIVATE, `/admin/bookings/${id}`, `/admin/customers/${id}`])
+    for (const email of [undefined, emails.visitor, "nobody@example.com"]) {
+      const response = await open(path, email);
+      assert.equal(response.status, 401, `${path} ${email}`);
+      assert.match(response.headers.get("www-authenticate") ?? "", /^Basic/);
+      assert.match(response.headers.get("cache-control") ?? "", /private, no-store/);
+      assert.equal((await response.text()).includes("Test Guest"), false);
+    }
+  const action = await fetch(`${APP}/admin`, { method: "POST", headers: { "Next-Action": "0".repeat(42) }, body: "[]" });
+  assert.equal(action.status, 401);
+});
+
+test("staff open every private page, and nothing private is cached", async () => {
+  for (const path of ["/admin", "/admin/customers", "/admin/picks", `/admin/bookings/${id}`, `/admin/customers/${id}`]) {
+    const response = await open(path, emails.staff);
+    assert.equal(response.status, 200, path);
+    assert.match(response.headers.get("cache-control") ?? "", /private/);
+    assert.match(response.headers.get("cache-control") ?? "", /no-store/);
+    assert.ok((response.headers.get("set-cookie") ?? "").includes("HttpOnly"));
+  }
+});
+
+test("password guesses are limited", async () => {
+  const statuses = [];
+  for (let i = 0; i < 11; i++) statuses.push((await open("/admin", "nobody@example.com", { "X-Forwarded-For": "guesser" })).status);
+  assert.deepEqual([statuses[9], statuses[10]], [401, 429]);
+});
+
+test("guest pages open signed out, with no way into the dashboard", async () => {
+  for (const path of ["/", "/book"]) {
+    const response = await fetch(`${APP}${path}`, { redirect: "manual" });
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("www-authenticate"), null);
+    const html = await response.text();
+    assert.match(html, /Request a table/);
+    assert.doesNotMatch(html, /admin|sign in|log in|reservations/i);
+  }
+});
+
+test("status changes are kept as history that nobody can edit", async () => {
+  const db = newClient();
+  await db.auth.signInWithPassword({ email: emails.staff, password });
+  const { data } = await db.from("booking_events").select("status, changed_by").eq("booking_id", id).order("id");
+  assert.deepEqual(data, [
+    { status: "pending", changed_by: null },
+    { status: "confirmed", changed_by: emails.staff },
+  ]);
+  assert.ok((await db.from("booking_events").insert({ booking_id: id, status: "pending" })).error);
+  assert.ok((await db.from("booking_events").delete().eq("booking_id", id)).error);
+  assert.ok((await newClient().from("booking_events").select("*")).error);
+});
+
+test("two requests from one number make one directory entry with two bookings", async () => {
+  const { phone } = guest();
+  const first = guest({ phone, name: "Asha First" });
+  const second = guest({ phone, name: "Ravi Second", veg: false, nonVeg: true });
+  for (const body of [first, second]) assert.equal((await send(body)).status, 201);
+
+  const find = (db: ReturnType<typeof newClient>, search: string, digits = "") =>
+    db.rpc("customer_directory", { search, digits, max_rows: 100 });
+  const staff = newClient();
+  await staff.auth.signInWithPassword({ email: emails.staff, password });
+  // The older name still finds the entry, which shows the newest details.
+  for (const [search, digits] of [["asha first", ""], [phone, phone]]) {
+    const { data } = await find(staff, search, digits);
+    const entry = data.find((row: { phone: string }) => row.phone === `+91${phone}`);
+    assert.deepEqual([entry.name, entry.bookings, entry.veg, entry.non_veg], ["Ravi Second", 2, false, true]);
+  }
+  assert.deepEqual((await find(staff, "100%_no-match")).data, []);
+
+  const visitor = newClient();
+  await visitor.auth.signInWithPassword({ email: emails.visitor, password });
+  assert.deepEqual((await find(visitor, "")).data, []);
+  assert.ok((await find(newClient(), "")).error);
+});
+
+test("only staff can edit picks, and guests get only the three texts", async () => {
+  const picks = { veg_item: "Test pizza", non_veg_item: "", message: "Hello" };
+  const change = (db: ReturnType<typeof newClient>, values = picks) =>
+    db.from("website_picks").update(values).eq("id", true).select("id");
+
+  assert.ok((await change(newClient())).error);
+  const visitor = newClient();
+  await visitor.auth.signInWithPassword({ email: emails.visitor, password });
+  assert.deepEqual((await change(visitor)).data, []);
+
+  const staff = newClient();
+  await staff.auth.signInWithPassword({ email: emails.staff, password });
+  assert.equal((await change(staff)).data?.length, 1);
+  assert.ok((await change(staff, { ...picks, veg_item: "x".repeat(81) })).error);
+  assert.deepEqual(await (await fetch(`${APP}/api/picks`)).json(), { vegItem: "Test pizza", nonVegItem: "", message: "Hello" });
+  assert.equal((await fetch(`${APP}/api/picks`, { method: "POST", body: "{}" })).status, 405);
+  await change(staff, { veg_item: "", non_veg_item: "", message: "" });
 });

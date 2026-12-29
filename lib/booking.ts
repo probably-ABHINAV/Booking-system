@@ -127,3 +127,77 @@ export const formatGuests = (count: number) => `${count} ${count === 1 ? "guest"
 
 export const foodLabels = (veg: boolean, nonVeg: boolean) =>
   [veg ? "Veg" : "", nonVeg ? "Non-veg" : ""].filter(Boolean);
+
+// Owner dashboard
+
+export const STATUSES = ["pending", "confirmed", "cancelled"] as const;
+export type Status = (typeof STATUSES)[number];
+export const statusLabel = (status: string) => status[0].toUpperCase() + status.slice(1);
+
+export type StaffBooking = {
+  id: string;
+  reference: string;
+  name: string;
+  phone: string;
+  guest_count: number;
+  visit_date: string;
+  visit_time: string;
+  veg: boolean;
+  non_veg: boolean;
+  status: Status;
+  created_at: string;
+};
+
+/** "+91 90000 00001" */
+export const formatPhone = (phone: string) => phone.replace(/^(\+91)(\d{5})/, "$1 $2 ");
+
+/** A server timestamp in Indian time. */
+export function formatTimestamp(timestamp: string) {
+  const { date, time } = indiaNow(new Date(timestamp));
+  return `${formatDate(date)}, ${formatTime(time)}`;
+}
+
+/** The digits to look for in a stored number, or "" when the search is a name. */
+export const searchDigits = (search: string) =>
+  /\p{L}/u.test(search) ? "" : search.replace(/\D/g, "").replace(/^0+/, "");
+
+export function matchesSearch(row: { name: string; phone: string }, search: string) {
+  const text = search.trim().toLowerCase();
+  const digits = searchDigits(text);
+  return !text || row.name.toLowerCase().includes(text) || (digits !== "" && row.phone.includes(digits));
+}
+
+export function totals(rows: Pick<StaffBooking, "status" | "guest_count">[]) {
+  const count = (status: Status) => rows.filter((row) => row.status === status).length;
+  return {
+    reservations: rows.length,
+    guests: rows.reduce((sum, row) => sum + (row.status === "cancelled" ? 0 : row.guest_count), 0),
+    pending: count("pending"),
+    confirmed: count("confirmed"),
+  };
+}
+
+export type Picks = { vegItem: string; nonVegItem: string; message: string };
+export const PICK_LIMITS: Record<keyof Picks, number> = { vegItem: 80, nonVegItem: 80, message: 200 };
+
+/** Trims the three texts. Returns null for anything the picks form can't send. */
+export function parsePicks(input: unknown): Picks | null {
+  if (typeof input !== "object" || input === null) return null;
+  const fields = Object.keys(PICK_LIMITS) as (keyof Picks)[];
+  if (Object.keys(input).some((key) => !fields.includes(key as keyof Picks))) return null;
+  const picks = {} as Picks;
+  for (const field of fields) {
+    const text = (input as Record<string, unknown>)[field];
+    if (typeof text !== "string" || /\p{Cc}/u.test(text)) return null;
+    picks[field] = text.trim();
+    if ([...picks[field]].length > PICK_LIMITS[field]) return null;
+  }
+  return picks;
+}
+
+/** What one guest should see, given their food preference. */
+export const picksFor = (picks: Picks, veg: boolean, nonVeg: boolean): Picks => ({
+  vegItem: veg ? picks.vegItem : "",
+  nonVegItem: nonVeg ? picks.nonVegItem : "",
+  message: picks.message,
+});
