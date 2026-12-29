@@ -41,7 +41,7 @@ export function BookingTable({ rows, caption }: { rows: StaffBooking[]; caption:
               <strong>{formatTime(row.visit_time)}</strong> {formatDate(row.visit_date)}
             </td>
             <td role="cell" className="name">
-              <Link href={`/admin/bookings/${row.id}`} prefetch={false} dir="auto">
+              <Link href={`/adminttl/bookings/${row.id}`} prefetch={false} dir="auto">
                 {row.name}
               </Link>
             </td>

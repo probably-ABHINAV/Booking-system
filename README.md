@@ -3,9 +3,9 @@
 | Page | Who can open it | What it does |
 | --- | --- | --- |
 | `/book` (also `/`) | Anyone, no account | Request a table and get a receipt |
-| `/admin` | Café staff | Today and upcoming reservations, confirm or cancel |
-| `/admin/customers` | Café staff | One entry per mobile number, across all dates |
-| `/admin/picks` | Café staff | Recommendations shown on guest receipts |
+| `/adminttl` | Café staff | Today and upcoming reservations, confirm or cancel |
+| `/adminttl/customers` | Café staff | One entry per mobile number, across all dates |
+| `/adminttl/picks` | Café staff | Recommendations shown on guest receipts |
 
 Every request is stored in the café's own database. Staff call the guest to confirm. No messages are sent automatically.
 
@@ -26,7 +26,7 @@ npm run dev                 # http://localhost:3000/book
 
 ### Staff access
 
-There are no sign-in or sign-up pages. Opening `/admin` makes the browser ask for a staff email and password, which the server checks against accounts in Supabase. The server checks again on every page and every change, and the database has its own rules behind that. Until Supabase is configured, `/admin` stays closed.
+There are no sign-in or sign-up pages. Opening `/adminttl` makes the browser ask for a staff email and password, which the server checks against accounts in Supabase. The server checks again on every page and every change, and the database has its own rules behind that. Until Supabase is configured, `/adminttl` stays closed.
 
 To add someone:
 

@@ -18,7 +18,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               Booking form
             </a>
             {/* A plain link, so the browser itself handles the sign-out response. */}
-            <a href="/admin/sign-out">Sign out</a>
+            <a href="/adminttl/sign-out">Sign out</a>
           </div>
           <Tabs />
         </div>

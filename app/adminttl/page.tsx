@@ -15,7 +15,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   const upcoming = asked === "upcoming";
   const day = isDate(asked) ? asked : today;
   const period = upcoming ? "all upcoming dates" : day === today ? `today, ${formatDate(day)}` : formatDate(day);
-  const link = (date: string) => (date === today ? "/admin" : `/admin?when=${date}`);
+  const link = (date: string) => (date === today ? "/adminttl" : `/adminttl?when=${date}`);
 
   return (
     <>
@@ -30,10 +30,10 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
         <Link href={link(addDays(day, 1))} className="button" prefetch={false}>
           Next day
         </Link>
-        <Link href="/admin?when=upcoming" className="button" aria-current={upcoming ? "true" : undefined}>
+        <Link href="/adminttl?when=upcoming" className="button" aria-current={upcoming ? "true" : undefined}>
           Upcoming
         </Link>
-        <form action="/admin">
+        <form action="/adminttl">
           <input key={asked} type="date" name="when" aria-label="Date" defaultValue={upcoming ? "" : day} required />
           <button className="button">Show date</button>
         </form>

@@ -173,7 +173,7 @@ test("staff can only confirm or cancel, and the change persists", async () => {
   assert.ok(data!.updated_at > data!.created_at);
 });
 
-const PRIVATE = ["/admin", "/admin?when=upcoming", "/admin/customers", "/admin/picks", "/admin/anything"];
+const PRIVATE = ["/adminttl", "/adminttl?when=upcoming", "/adminttl/customers", "/adminttl/picks", "/adminttl/anything"];
 const open = (path: string, email?: string, headers = {}) =>
   fetch(`${APP}${path}`, {
     redirect: "manual",
@@ -185,7 +185,7 @@ const open = (path: string, email?: string, headers = {}) =>
   });
 
 test("private pages refuse strangers and people without the staff role", async () => {
-  for (const path of [...PRIVATE, `/admin/bookings/${id}`, `/admin/customers/${id}`])
+  for (const path of [...PRIVATE, `/adminttl/bookings/${id}`, `/adminttl/customers/${id}`])
     for (const email of [undefined, emails.visitor, "nobody@example.com"]) {
       const response = await open(path, email);
       assert.equal(response.status, 401, `${path} ${email}`);
@@ -193,12 +193,12 @@ test("private pages refuse strangers and people without the staff role", async (
       assert.match(response.headers.get("cache-control") ?? "", /private, no-store/);
       assert.equal((await response.text()).includes("Test Guest"), false);
     }
-  const action = await fetch(`${APP}/admin`, { method: "POST", headers: { "Next-Action": "0".repeat(42) }, body: "[]" });
+  const action = await fetch(`${APP}/adminttl`, { method: "POST", headers: { "Next-Action": "0".repeat(42) }, body: "[]" });
   assert.equal(action.status, 401);
 });
 
 test("staff open every private page, and nothing private is cached", async () => {
-  for (const path of ["/admin", "/admin/customers", "/admin/picks", `/admin/bookings/${id}`, `/admin/customers/${id}`]) {
+  for (const path of ["/adminttl", "/adminttl/customers", "/adminttl/picks", `/adminttl/bookings/${id}`, `/adminttl/customers/${id}`]) {
     const response = await open(path, emails.staff);
     assert.equal(response.status, 200, path);
     assert.match(response.headers.get("cache-control") ?? "", /private/);
@@ -209,7 +209,7 @@ test("staff open every private page, and nothing private is cached", async () =>
 
 test("password guesses are limited", async () => {
   const statuses = [];
-  for (let i = 0; i < 11; i++) statuses.push((await open("/admin", "nobody@example.com", { "X-Forwarded-For": "guesser" })).status);
+  for (let i = 0; i < 11; i++) statuses.push((await open("/adminttl", "nobody@example.com", { "X-Forwarded-For": "guesser" })).status);
   assert.deepEqual([statuses[9], statuses[10]], [401, 429]);
 });
 

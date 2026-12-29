@@ -3,9 +3,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const TABS = [
-  { href: "/admin", label: "Reservations", also: "/admin/bookings" },
-  { href: "/admin/customers", label: "Customers", also: "/admin/customers/" },
-  { href: "/admin/picks", label: "Website picks", also: "/admin/picks/" },
+  { href: "/adminttl", label: "Reservations", also: "/adminttl/bookings" },
+  { href: "/adminttl/customers", label: "Customers", also: "/adminttl/customers/" },
+  { href: "/adminttl/picks", label: "Website picks", also: "/adminttl/picks/" },
 ];
 
 export function Tabs() {

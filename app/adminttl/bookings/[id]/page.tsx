@@ -33,7 +33,7 @@ export default async function BookingDetail({ params }: { params: Promise<{ id: 
 
   return (
     <>
-      <Link href={`/admin?when=${data.visit_date}`} className="back">
+      <Link href={`/adminttl?when=${data.visit_date}`} className="back">
         All requests for {formatDate(data.visit_date)}
       </Link>
       <h1 dir="auto">{data.name}</h1>
@@ -81,7 +81,7 @@ export default async function BookingDetail({ params }: { params: Promise<{ id: 
           </li>
         ))}
       </ol>
-      <Link href={`/admin/customers/${data.id}`} className="back">
+      <Link href={`/adminttl/customers/${data.id}`} className="back">
         All bookings from this number
       </Link>
     </>

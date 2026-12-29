@@ -88,7 +88,7 @@ export function Directory({ first }: { first: Result }) {
             {rows.map((row) => (
               <tr key={row.phone} role="row">
                 <td role="cell" className="visit name">
-                  <Link href={`/admin/customers/${row.latest_id}`} prefetch={false} dir="auto">
+                  <Link href={`/adminttl/customers/${row.latest_id}`} prefetch={false} dir="auto">
                     {row.name}
                   </Link>
                 </td>

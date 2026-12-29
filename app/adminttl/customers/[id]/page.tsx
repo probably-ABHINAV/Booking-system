@@ -36,7 +36,7 @@ export default async function Customer({ params }: { params: Promise<{ id: strin
 
   return (
     <>
-      <Link href="/admin/customers" className="back">
+      <Link href="/adminttl/customers" className="back">
         All customers
       </Link>
       <h1 dir="auto">{rows[0].name}</h1>
@@ -68,7 +68,7 @@ export default async function Customer({ params }: { params: Promise<{ id: strin
                 {row.name}
               </td>
               <td role="cell">
-                <Link href={`/admin/bookings/${row.id}`} prefetch={false} translate="no">
+                <Link href={`/adminttl/bookings/${row.id}`} prefetch={false} translate="no">
                   {row.reference}
                 </Link>
               </td>
