@@ -13,7 +13,7 @@ export function Refresh() {
     return () => clearInterval(timer);
   }, [router]);
   return (
-    <button type="button" className="button" aria-disabled={refreshing} onClick={() => start(() => router.refresh())}>
+    <button type="button" className="button refresh" aria-disabled={refreshing} onClick={() => start(() => router.refresh())}>
       {refreshing ? "Refreshing…" : "Refresh"}
     </button>
   );

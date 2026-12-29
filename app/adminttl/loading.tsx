@@ -1,3 +1,7 @@
 export default function Loading() {
-  return <p role="status">Loading…</p>;
+  return (
+    <section className="evening waiting">
+      <p role="status">Loading…</p>
+    </section>
+  );
 }

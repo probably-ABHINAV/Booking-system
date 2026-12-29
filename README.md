@@ -56,6 +56,10 @@ npm run test:api   # needs the app and local Supabase running, and refuses any o
 
 Everything is in `lib/config.ts`, used by both the form and the server: weekly hours, last request time, interval, days ahead, group size, closed or full dates, and special hours. Redeploy after a change.
 
+## Change the landing page
+
+The hours, address, phone, tagline and cuisines shown around the form are in `app/cafe-info.ts`. They are text only and don't change booking rules, so update both files when the hours change. The styles are in `app/landing.css` and apply only to the guest page. The dashboard's are in `app/adminttl/admin.css`. Both share the colours in `app/brand.css` and the typefaces in `app/fonts.ts`.
+
 ## Before launch
 
 Confirmed by the café on 30 December 2026:

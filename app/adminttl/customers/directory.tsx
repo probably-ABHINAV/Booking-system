@@ -73,7 +73,7 @@ export function Directory({ first }: { first: Result }) {
       {rows.length === 0 ? (
         <p className="empty">{found?.search ? "No customers match that search." : "No customers yet."}</p>
       ) : (
-        <table role="table" className="stack">
+        <table role="table" className="stack people">
           <caption>Customers, newest request first</caption>
           <thead role="rowgroup">
             <tr role="row">
@@ -92,16 +92,16 @@ export function Directory({ first }: { first: Result }) {
                     {row.name}
                   </Link>
                 </td>
-                <td role="cell">
+                <td role="cell" className="call">
                   <a href={`tel:${row.phone}`} className="number">
                     {formatPhone(row.phone)}
                   </a>
                 </td>
-                <td role="cell">
+                <td role="cell" className="party">
                   {row.bookings} {row.bookings === 1 ? "booking" : "bookings"}
                 </td>
-                <td role="cell">{formatDate(row.latest_visit)}</td>
-                <td role="cell">
+                <td role="cell" className="last">{formatDate(row.latest_visit)}</td>
+                <td role="cell" className="food">
                   <FoodTags veg={row.veg} nonVeg={row.non_veg} />
                 </td>
               </tr>

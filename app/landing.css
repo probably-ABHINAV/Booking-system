@@ -1,0 +1,476 @@
+/* The guest landing page. Everything is scoped to .landing, so /adminttl is not affected.
+   Shared colours are in brand.css. */
+
+.landing {
+  --gutter: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  background: var(--night);
+  color: var(--cream);
+  font-size: 1.0625rem;
+  overflow-x: clip;
+}
+
+.landing h1,
+.landing h2,
+.landing .tagline {
+  font-family: var(--font-headline), "Bodoni 72", Didot, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.landing h2 {
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  line-height: 1.02;
+}
+
+/* Outside: sky, lights and welcome */
+
+.evening {
+  position: relative;
+  background: linear-gradient(#01170f, var(--night) 22rem, #04382a 60rem);
+}
+
+.string-lights {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 150px;
+  pointer-events: none;
+}
+
+.welcome {
+  position: relative;
+  padding: calc(8.25rem + env(safe-area-inset-top)) var(--gutter) 2.75rem;
+}
+
+.landing .tagline {
+  font-size: min(13.4vw, 5.25rem);
+  line-height: 0.98;
+}
+
+.tagline span {
+  display: block;
+}
+
+.book-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  margin-top: 2rem;
+  padding: 0 2rem;
+  border-radius: 28px;
+  background: var(--gold);
+  box-shadow: inset 0 0 0 4px var(--gold), inset 0 0 0 5px rgb(4 59 41 / 0.55);
+  color: #01231a;
+  font: 700 1.375rem/1 var(--font-display), "Arial Narrow", sans-serif;
+  text-decoration: none;
+}
+
+.welcome-note {
+  max-width: 24em;
+  margin-top: 1rem;
+  color: #cfcdb7;
+}
+
+/* The building. Its ground-floor doorway holds the booking form. */
+
+.building {
+  position: relative;
+  background-color: #0b4a35;
+  /* Curtains of fairy lights hung down the wall */
+  background-image: radial-gradient(circle, rgb(255 222 158 / 0.85) 0.9px, transparent 1.7px),
+    radial-gradient(circle, rgb(255 222 158 / 0.5) 0.8px, transparent 1.5px);
+  background-position: 0 0, 13px 11px;
+  background-size: 26px 22px;
+}
+
+.sign {
+  position: relative;
+  padding: 1.15rem 1rem 1rem;
+  border-bottom: 1px solid rgb(211 168 98 / 0.55);
+  background: #011a12;
+  color: #ffeec9;
+  text-align: center;
+}
+
+.sign-name {
+  display: block;
+  width: min(76%, 20rem);
+  margin: 0 auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px rgb(255 205 120 / 0.75)) drop-shadow(0 0 20px rgb(233 183 104 / 0.55));
+}
+
+.sign p {
+  margin-top: 0.35rem;
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+.upper-floor {
+  display: block;
+  width: 100%;
+  height: 250px;
+}
+
+.doorway {
+  position: relative;
+  padding: 4rem var(--gutter) 2rem;
+  border-top: 10px solid #011a12;
+  /* Light falling in from above the door */
+  background: radial-gradient(70% 100% at 50% 0, rgb(255 226 162 / 0.6), transparent) top / 100% 16rem no-repeat
+    var(--cream);
+  color: var(--green);
+  scroll-margin-top: 3rem;
+}
+
+.doorway > .door-badge {
+  position: absolute;
+  top: -47px;
+  left: 50%;
+  width: 84px;
+  height: 84px;
+  margin-left: -42px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #011a12, 0 6px 22px rgb(1 26 18 / 0.45);
+}
+
+/* The booking form. Only its appearance changes here. */
+
+.doorway h1 {
+  font-size: clamp(3.25rem, 14vw, 4rem);
+  line-height: 0.95;
+}
+
+.doorway .invitation,
+.doorway .received > h1,
+.doorway .received > h1 + p,
+.doorway .closed {
+  text-align: center;
+}
+
+.doorway .invitation {
+  margin-bottom: 1.75rem;
+}
+
+.doorway .row {
+  padding-block: 1.4rem;
+}
+
+.doorway .row > legend,
+.doorway .row > label {
+  font: 700 1.375rem/1.2 var(--font-display), "Arial Narrow", sans-serif;
+}
+
+.doorway .choice,
+.doorway .stepper button {
+  border-color: rgb(4 59 41 / 0.45);
+  background: var(--paper);
+}
+
+.doorway .choice {
+  border-radius: 8px;
+}
+
+.doorway .stepper button {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+.doorway .stepper output {
+  font: 500 italic 2rem/1.1 var(--font-headline), Didot, serif;
+}
+
+/* Chosen things wear the badge's thin gold ring. */
+.doorway .choice:has(:checked),
+.doorway .choice[aria-pressed="true"],
+.doorway .primary {
+  border-color: var(--green);
+  background: var(--green);
+  box-shadow: inset 0 0 0 3px var(--green), inset 0 0 0 4px var(--gold);
+  color: var(--paper);
+}
+
+.doorway .choice:has(:checked)::after,
+.doorway .choice[aria-pressed="true"]::after {
+  top: 0.5rem;
+  right: 0.55rem;
+  font-size: 0.6875rem;
+  color: var(--gold);
+}
+
+.doorway .line {
+  margin-top: 0.35rem;
+  border-bottom-width: 1.5px;
+}
+
+.doorway .line:focus-visible,
+.doorway .phone:has(:focus-visible) {
+  outline-offset: 0;
+}
+
+.doorway .summary {
+  text-wrap: balance;
+}
+
+.doorway .phone span {
+  opacity: 0.75;
+}
+
+.doorway .stub {
+  border-top: 2px dashed rgb(4 59 41 / 0.45);
+}
+
+.doorway .primary {
+  min-height: 60px;
+  border-radius: 30px;
+  font: 700 1.5rem/1 var(--font-display), "Arial Narrow", sans-serif;
+}
+
+.doorway .directions {
+  min-height: 56px;
+  border-radius: 28px;
+}
+
+.doorway .received dl div:first-child,
+.doorway .picks {
+  border-top: 2px dashed rgb(4 59 41 / 0.45);
+}
+
+.doorway .received dd {
+  font-size: 1.125rem;
+}
+
+.doorway .picks h2 {
+  font-size: 1.75rem;
+}
+
+/* The form scrolls to the top of the page once a request is saved. Clearing the welcome
+   and the upper floor puts the receipt there, under the lit sign. */
+.landing:has(.received) :is(.welcome, .upper-floor, .string-lights) {
+  display: none;
+}
+
+.landing:has(.received) .sign {
+  padding-top: calc(1.15rem + env(safe-area-inset-top));
+  padding-bottom: 3.25rem;
+}
+
+/* Cuisines, spelled in the letter tiles from the café's pasta post */
+
+.table-talk {
+  display: grid;
+  gap: 2.5rem;
+  padding: 4.5rem var(--gutter);
+  background: var(--felt);
+}
+
+.table-talk p {
+  max-width: 30em;
+  margin-top: 1rem;
+  text-wrap: pretty;
+}
+
+.tiles {
+  --size: clamp(2.35rem, 10.6vw, 3.6rem);
+  display: grid;
+  gap: 0.6rem;
+  list-style: none;
+}
+
+.tiles li {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.tile-row {
+  display: flex;
+  width: max-content;
+  box-shadow: 0 8px 18px rgb(1 26 18 / 0.35);
+}
+
+.tile-row[data-offset="1"] {
+  margin-left: calc(var(--size) * 0.75);
+}
+
+.tile-row[data-offset="2"] {
+  margin-left: calc(var(--size) * 1.75);
+}
+
+.tile-row span {
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  background: var(--tile);
+  color: var(--paper);
+  font-size: calc(var(--size) * 0.5);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.tile-row span + span {
+  border-left: 1px solid rgb(237 228 211 / 0.3);
+}
+
+/* Find us */
+
+.landing .find-us {
+  margin: 0;
+  padding: 4.5rem var(--gutter) max(2rem, env(safe-area-inset-bottom));
+  background: var(--night);
+  font: inherit;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.find-us dl {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+.find-us dt {
+  color: var(--gold);
+  font: 700 1.375rem/1.3 var(--font-display), "Arial Narrow", sans-serif;
+}
+
+.find-us dd a {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  min-height: 44px;
+  text-decoration-color: var(--gold);
+}
+
+.sign-off {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(211 168 98 / 0.35);
+}
+
+.sign-off svg {
+  width: 44px;
+  height: 44px;
+}
+
+/* On green, focus rings are gold. In the doorway they stay green. */
+.landing :focus-visible {
+  outline-color: var(--gold);
+}
+
+.landing .doorway :focus-visible {
+  outline-color: var(--green);
+}
+
+@media (min-width: 640px) {
+  .building {
+    width: min(100% - 4rem, 600px);
+    margin: 0 auto;
+  }
+
+  .welcome {
+    max-width: 664px;
+    margin: 0 auto;
+    padding-inline: 2rem;
+  }
+
+  .doorway {
+    margin-inline: 28px;
+    padding-inline: 2.75rem;
+    border-inline: 10px solid #011a12;
+  }
+}
+
+/* Welcome on the left, the building on the right, so the form is in view from the start. */
+@media (min-width: 1100px) {
+  .evening {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(600px, 46vw);
+    gap: 0 clamp(3rem, 6vw, 7rem);
+    padding: 8.75rem max(3rem, (100vw - 1240px) / 2) 0;
+  }
+
+  .welcome {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-width: none;
+    margin: 0;
+    padding: 3rem 0;
+  }
+
+  .landing .tagline {
+    font-size: min(5.9vw, 5.25rem);
+  }
+
+  .building {
+    width: 100%;
+  }
+
+  .upper-floor {
+    height: 200px;
+  }
+
+  .landing:has(.received) .evening {
+    grid-template-columns: 600px;
+    justify-content: center;
+    padding-top: 3rem;
+  }
+
+  .table-talk,
+  .landing .find-us {
+    padding-inline: max(3rem, (100vw - 1240px) / 2);
+  }
+
+  .table-talk {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding-block: 7rem;
+  }
+
+  .find-us dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem;
+  }
+}
+
+/* The lights come on once, when the page opens. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.landing) {
+    scroll-behavior: smooth;
+  }
+
+  .bulb {
+    animation: light-up 500ms ease-out backwards;
+  }
+
+  .sign-name {
+    animation: sign-on 900ms 500ms linear backwards;
+  }
+
+  @keyframes light-up {
+    from {
+      opacity: 0.15;
+    }
+  }
+
+  @keyframes sign-on {
+    0%,
+    30%,
+    46% {
+      opacity: 0.25;
+    }
+    34%,
+    42%,
+    100% {
+      opacity: 1;
+    }
+  }
+}

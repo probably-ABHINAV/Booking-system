@@ -1,2 +1,2 @@
-export { default } from "../page.tsx";
+export { default, viewport } from "../page.tsx";
 export const dynamic = "force-dynamic";
