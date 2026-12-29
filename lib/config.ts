@@ -3,7 +3,7 @@
 export type RequestWindow = { open: string; lastRequest: string };
 
 // Hours from the café, 30 Dec 2026: open 10 AM to 10 PM every day, and until 1 AM on
-// the nights of 31 Dec and 1 Jan. The last request times are still our assumption.
+// the nights of 31 Dec and 1 Jan. Last request times and limits confirmed the same day.
 const EVERY_DAY: RequestWindow = { open: "10:00", lastRequest: "21:00" };
 const NEW_YEAR: RequestWindow = { open: "10:00", lastRequest: "23:30" };
 
@@ -15,9 +15,8 @@ export const CAFE = {
 };
 
 export const BOOKING = {
-  // Production refuses requests until the café also confirms its last request
-  // times and the limits below, and this is set to true.
-  rulesConfirmed: false,
+  // Live requests are on. Set to false to stop taking them in production.
+  rulesConfirmed: true,
 
   daysAhead: 14, // including today
   intervalMinutes: 30,

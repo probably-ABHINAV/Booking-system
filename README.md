@@ -61,15 +61,14 @@ Everything is in `lib/config.ts`, used by both the form and the server: weekly h
 Confirmed by the café on 30 December 2026:
 
 - Open 10 AM to 10 PM every day, and until 1 AM on the nights of 31 December and 1 January.
+- Last request at 9 PM, or 11:30 PM on 31 December and 1 January.
+- Up to 20 guests per request, 30-minute slots, and 14 days ahead including today.
 - Phone: +91 85100 39809, the number in the Instagram bio. Google, the current website, Zomato and Magicpin still show +91 70116 48461, and the website still says 11:30 PM closing. The café should update them.
 
 The café needs to decide or confirm:
 
-| Decision | Preview setting | Why it's open |
+| Decision | Current setting | Why it's open |
 | --- | --- | --- |
-| Last seating | Last request at 9 PM, or 11:30 PM on 31 Dec and 1 Jan | The café gave closing times, not a last booking time. |
-| Largest group | 20 | Taken from the current website's form. It isn't a seating figure. |
-| Interval, days ahead | 30 minutes, 14 days | Assumptions. |
 | Logo and photo | Typeset name, no photo | No approved files were supplied. |
 | How long to keep guest details | Kept until deleted | Needs a café policy. |
 
@@ -77,7 +76,7 @@ Then:
 
 1. Create a hosted Supabase project, turn off sign-ups in its Auth settings, and apply the migrations with `npx supabase db push`.
 2. Set the three `SUPABASE_` variables from `.env.example` on the host. Leave `BOOKING_PREVIEW` unset.
-3. Put the agreed rules in `lib/config.ts` and set `rulesConfirmed: true`.
+3. Live requests are on (`rulesConfirmed: true` in `lib/config.ts`). Set it to `false` to stop taking them.
 4. Add the staff accounts.
 5. Open `/book` in a signed-out browser and check that nothing asks for an account. Some hosts protect new deployments with their own login, which must be off for guests.
 6. Point the Instagram bio link and the current website's Reserve button at `/book`. Both lead to WhatsApp today, and the website's code isn't in this repository.
