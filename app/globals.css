@@ -1,0 +1,547 @@
+:root {
+  --green: #043b29;
+  --cream: #e9e3d3;
+  --paper: #faf8f2;
+  --error: #8f1d14;
+  --rule: 1px solid rgb(4 59 41 / 0.35);
+  color-scheme: light;
+}
+
+*,
+*::before {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--green);
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+p,
+dl,
+dd,
+ul,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font: 700 3.25rem/0.95 var(--font-display), "Arial Narrow", sans-serif;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1:focus:focus-visible {
+  outline: none; /* Only focused by script, to announce the new page state. */
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible,
+.choice:has(:focus-visible),
+.phone:has(:focus-visible) {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+.choice input:focus-visible,
+.phone input:focus-visible {
+  outline: none; /* The surrounding control shows the ring. */
+}
+
+.wordmark {
+  font: 1.5rem/1.2 Georgia, "Times New Roman", serif;
+}
+
+.error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.error:empty,
+.notice:empty {
+  display: none;
+}
+
+/* The reservation slip */
+
+.slip {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: max(1rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
+    max(1.5rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+}
+
+.masthead {
+  padding-bottom: 0.25rem;
+  margin-bottom: 1rem;
+  border-bottom: var(--rule);
+}
+
+.masthead a {
+  display: inline-flex;
+  margin-top: -0.5rem;
+  align-items: center;
+  min-height: 48px;
+}
+
+.invitation {
+  margin-bottom: 1.25rem;
+}
+
+.invitation p {
+  margin-top: 0.4rem;
+}
+
+.row {
+  min-width: 0;
+  padding: 1.1rem 0;
+  border: 0;
+  border-top: var(--rule);
+}
+
+/* The writing line already separates these two. */
+.row:has(> .line) + .row:has(> .line) {
+  padding-top: 0;
+  border-top: 0;
+}
+
+fieldset.row {
+  display: flow-root;
+}
+
+.row > legend,
+.row > label {
+  display: block;
+  padding: 0;
+  font-weight: 600;
+}
+
+/* Legends sit on the border by default. Floating puts them inside the row. */
+.row > legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.6rem;
+}
+
+.row > legend ~ * {
+  clear: both;
+}
+
+.row > .error {
+  margin-bottom: 0.6rem;
+}
+
+[data-field] {
+  scroll-margin: 7rem 0 2rem;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.stepper output {
+  font-size: 1.375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper button {
+  width: 64px;
+  height: 56px;
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  background: var(--paper);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.stepper button[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dates .choice {
+  flex: 1 1 auto;
+}
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.foods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (max-width: 299px) {
+  .times {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.25rem 0.75rem;
+  text-align: center;
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  background: var(--paper);
+  cursor: pointer;
+  user-select: none;
+}
+
+.times .choice {
+  padding-inline: 0.25rem;
+}
+
+/* The real control covers its button, so the whole area is one target. */
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice:has(:checked),
+.choice[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--cream);
+  font-weight: 600;
+}
+
+.choice:has(:checked)::after,
+.choice[aria-pressed="true"]::after {
+  content: "✓";
+  content: "✓" / "";
+  position: absolute;
+  top: 0.2rem;
+  right: 0.35rem;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.choice:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.resolved,
+#food-help {
+  margin-top: 0.6rem;
+}
+
+.text-button {
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Name, number and date are written on a line, as on paper. */
+.line {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.25rem 0;
+  border: 0;
+  border-bottom: 2px solid var(--green);
+  border-radius: 0;
+  background: transparent;
+  font-size: 1.125rem;
+}
+
+input[type="date"].line {
+  margin-top: 0.5rem;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
+}
+
+.phone {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.phone input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 1.125rem;
+}
+
+/* The tear-off end of the slip */
+.stub {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 1.1rem;
+  border-top: 2px dashed var(--green);
+}
+
+.summary {
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.primary {
+  width: 100%;
+  min-height: 56px;
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  background: var(--green);
+  color: var(--cream);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.primary[aria-disabled="true"] {
+  cursor: progress;
+}
+
+footer {
+  margin-top: 1.5rem;
+  font: italic 1rem/1.5 Georgia, "Times New Roman", serif;
+  text-align: center;
+}
+
+.received > p {
+  margin: 0.75rem 0 1.25rem;
+}
+
+.received dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding: 0.75rem 0;
+  border-top: var(--rule);
+}
+
+.received dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.received dl div:first-child {
+  border-top: 2px dashed var(--green);
+}
+
+.directions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 0.75rem;
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.closed p {
+  margin-top: 1rem;
+}
+
+/* Staff */
+
+.staff {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0.75rem max(1.25rem, env(safe-area-inset-right)) 3rem max(1.25rem, env(safe-area-inset-left));
+}
+
+.staff-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  border-bottom: var(--rule);
+}
+
+.staff h1 {
+  font-size: 2.5rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.filters a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+.filters a[aria-current] {
+  font-weight: 700;
+  text-decoration-thickness: 3px;
+}
+
+.date-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.date-filter input,
+.date-filter button,
+.decide button {
+  min-height: 48px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+.notice {
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+.requests {
+  margin-top: 1rem;
+  list-style: none;
+}
+
+.requests li {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 0;
+  border-top: var(--rule);
+}
+
+.requests h2 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.party,
+.guest,
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tag {
+  padding: 0 0.5rem;
+  border: 1px solid var(--green);
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.guest a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.decide {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.decide button {
+  flex: 1;
+}
+
+.decide .confirm {
+  background: var(--green);
+  color: var(--cream);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .choice:not(:disabled):hover,
+  .stepper button:not([aria-disabled="true"]):hover,
+  .primary:hover,
+  .decide button:hover,
+  .date-filter button:hover,
+  .directions:hover {
+    box-shadow: inset 0 0 0 1px var(--green), 0 0 0 1px var(--green);
+  }
+}
+
+@media (min-width: 640px) {
+  .slip {
+    max-width: calc(460px + 4rem);
+    margin-block: 2rem;
+    padding: 1.5rem 2rem;
+    border: 1px solid var(--green);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .choice,
+  .stepper button,
+  .primary,
+  .decide button {
+    transition: transform 80ms ease-out;
+  }
+
+  .choice:not(:disabled):active,
+  .stepper button:active,
+  .primary:active,
+  .decide button:active {
+    transform: scale(0.97);
+  }
+}

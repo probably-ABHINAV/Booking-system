@@ -1,0 +1,10 @@
+project_id = "kaffe-booking"
+
+[db.seed]
+enabled = false
+
+[auth]
+# Staff accounts are created by an administrator. Nobody can sign themselves up.
+enable_signup = false
+enable_anonymous_sign_ins = false
+minimum_password_length = 12
