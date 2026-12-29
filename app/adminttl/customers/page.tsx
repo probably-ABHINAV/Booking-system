@@ -8,9 +8,13 @@ export default async function Customers() {
   if (!first) throw new Error("Customers couldn't be loaded.");
   return (
     <>
-      <h1>Customers</h1>
-      <p>One entry for each mobile number, across all dates. A shared number may cover several guests.</p>
-      <Directory first={first} />
+      <section className="evening">
+        <h1>Customers</h1>
+        <p>One entry for each mobile number, across all dates. A shared number may cover several guests.</p>
+      </section>
+      <section className="counter">
+        <Directory first={first} />
+      </section>
     </>
   );
 }

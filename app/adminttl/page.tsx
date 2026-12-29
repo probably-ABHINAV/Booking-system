@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { addDays, formatDate, indiaNow, isDate, totals, type StaffBooking } from "../../lib/booking.ts";
 import { requireStaff } from "../../lib/server.ts";
+import { DayLights } from "./day-lights.tsx";
 import { Refresh } from "./refresh.tsx";
 import { Reservations } from "./reservations.tsx";
 
@@ -17,30 +18,51 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   const period = upcoming ? "all upcoming dates" : day === today ? `today, ${formatDate(day)}` : formatDate(day);
   const link = (date: string) => (date === today ? "/adminttl" : `/adminttl?when=${date}`);
 
+
   return (
     <>
-      <h1>Reservations</h1>
-      <nav className="period" aria-label="Choose dates">
-        <Link href={link(addDays(day, -1))} className="button" prefetch={false}>
-          Previous day
-        </Link>
-        <Link href={link(today)} className="button" aria-current={!upcoming && day === today ? "true" : undefined}>
-          Today
-        </Link>
-        <Link href={link(addDays(day, 1))} className="button" prefetch={false}>
-          Next day
-        </Link>
-        <Link href="/adminttl?when=upcoming" className="button" aria-current={upcoming ? "true" : undefined}>
-          Upcoming
-        </Link>
-        <form action="/adminttl">
-          <input key={asked} type="date" name="when" aria-label="Date" defaultValue={upcoming ? "" : day} required />
-          <button className="button">Show date</button>
-        </form>
-        <Refresh />
-      </nav>
-      <h2 className="showing">Showing {period}</h2>
-      <Suspense key={asked} fallback={<p role="status">Loading requests…</p>}>
+      <section className="evening">
+        <h1 className="quiet-title">Reservations</h1>
+        <nav className="period" aria-label="Choose dates">
+          <h2 className="showing">
+            <span className="visually-hidden">Showing {day === today && !upcoming ? "today, " : ""}</span>
+            {upcoming ? "Upcoming dates" : formatDate(day)}
+          </h2>
+          <Link href={link(addDays(day, -1))} className="button round previous" prefetch={false}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5l-7 7l7 7" />
+            </svg>
+            <span className="visually-hidden">Previous day</span>
+          </Link>
+          <Link href={link(addDays(day, 1))} className="button round next" prefetch={false}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5l7 7l-7 7" />
+            </svg>
+            <span className="visually-hidden">Next day</span>
+          </Link>
+          <div className="switch">
+            <Link href={link(today)} aria-current={!upcoming && day === today ? "true" : undefined}>
+              Today
+            </Link>
+            <Link href="/adminttl?when=upcoming" aria-current={upcoming ? "true" : undefined}>
+              Upcoming
+            </Link>
+          </div>
+          <form action="/adminttl">
+            <input key={asked} type="date" name="when" aria-label="Date" defaultValue={upcoming ? "" : day} required />
+            <button className="button">Show date</button>
+          </form>
+          <Refresh />
+        </nav>
+      </section>
+      <Suspense
+        key={asked}
+        fallback={
+          <section className="evening waiting">
+            <p role="status">Loading requests…</p>
+          </section>
+        }
+      >
         <List db={db} from={upcoming ? today : day} upcoming={upcoming} period={period} />
       </Suspense>
     </>
@@ -70,28 +92,33 @@ async function List({ db, from, upcoming, period }: ListProps) {
 
   return (
     <>
-      <dl className="totals">
-        <div>
-          <dt>Reservations</dt>
-          <dd>{total.reservations}</dd>
-        </div>
-        <div>
-          <dt>Expected guests</dt>
-          <dd>{total.guests}</dd>
-        </div>
-        <div>
-          <dt>Pending</dt>
-          <dd>{total.pending}</dd>
-        </div>
-        <div>
-          <dt>Confirmed</dt>
-          <dd>{total.confirmed}</dd>
-        </div>
-      </dl>
-      {rows.length === LIMIT ? (
-        <p>Only the first {LIMIT} requests are shown and counted. Choose a single date for exact totals.</p>
-      ) : null}
-      <Reservations rows={rows} period={period} />
+      <section className="evening tonight">
+        <dl className="totals">
+          <div>
+            <dt>Reservations</dt>
+            <dd>{total.reservations}</dd>
+          </div>
+          <div>
+            <dt>Expected guests</dt>
+            <dd>{total.guests}</dd>
+          </div>
+          <div className={total.pending ? "waiting-on-us" : undefined}>
+            <dt>Pending</dt>
+            <dd>{total.pending}</dd>
+          </div>
+          <div>
+            <dt>Confirmed</dt>
+            <dd>{total.confirmed}</dd>
+          </div>
+        </dl>
+        <DayLights rows={rows} date={from} upcoming={upcoming} />
+      </section>
+      <section className="counter">
+        {rows.length === LIMIT ? (
+          <p>Only the first {LIMIT} requests are shown and counted. Choose a single date for exact totals.</p>
+        ) : null}
+        <Reservations rows={rows} period={period} />
+      </section>
     </>
   );
 }

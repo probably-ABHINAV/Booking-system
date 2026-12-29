@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState, useTransition } from "react";
 import { PICK_LIMITS, picksFor, type Picks } from "../../../lib/booking.ts";
+import { Wordmark } from "../../brand.tsx";
 import { OwnersPicks } from "../../owners-picks.tsx";
 import { savePicks } from "../actions.ts";
 
@@ -34,6 +35,7 @@ export function PicksForm({ saved }: { saved: Picks }) {
   return (
     <div className="pick-columns">
       <form
+        className="ticket"
         ref={form}
         onSubmit={(event) => {
           event.preventDefault();
@@ -85,18 +87,23 @@ export function PicksForm({ saved }: { saved: Picks }) {
         <h2 id="preview-title">Receipt preview</h2>
         <fieldset>
           <legend>Guest chose</legend>
-          {GUESTS.map(({ label }, index) => (
-            <label key={label}>
-              <input type="radio" name="guest" checked={guest === index} onChange={() => setGuest(index)} />
-              {label}
-            </label>
-          ))}
+          <div className="chips">
+            {GUESTS.map(({ label }, index) => (
+              <label key={label} className="choice">
+                <input type="radio" name="guest" checked={guest === index} onChange={() => setGuest(index)} />
+                {label}
+              </label>
+            ))}
+          </div>
         </fieldset>
-        {shown.vegItem || shown.nonVegItem || shown.message ? (
-          <OwnersPicks picks={trimmed} veg={veg} nonVeg={nonVeg} />
-        ) : (
-          <p>Nothing extra will show on this receipt.</p>
-        )}
+        <div className="receipt">
+          <Wordmark />
+          {shown.vegItem || shown.nonVegItem || shown.message ? (
+            <OwnersPicks picks={trimmed} veg={veg} nonVeg={nonVeg} />
+          ) : (
+            <p>Nothing extra will show on this receipt.</p>
+          )}
+        </div>
       </section>
     </div>
   );

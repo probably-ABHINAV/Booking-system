@@ -1,0 +1,26 @@
+/* Colours shared by the landing page (.landing) and the owner dashboard (.dash).
+   Sampled from the café's Instagram posts. */
+.landing,
+.dash {
+  --night: #01231a;
+  --ink: #011a12;
+  --green: #043b29;
+  --felt: #0d4a35;
+  --tile: #2b6348;
+  --cream: #ede4d3;
+  --paper: #f8f3e8;
+  --gold: #d3a862;
+  --rule: 1px solid rgb(4 59 41 / 0.2);
+  --condensed: var(--font-display), "Arial Narrow", sans-serif;
+  --italic: var(--font-headline), "Bodoni 72", Didot, serif;
+  font-family: var(--font-text), system-ui, sans-serif;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

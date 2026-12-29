@@ -37,7 +37,7 @@ export function StatusButtons({ booking }: { booking: Pick<StaffBooking, "id" | 
       {booking.status !== "cancelled" ? (
         <button
           type="button"
-          className="button"
+          className="button quiet"
           aria-label={`Cancel ${booking.reference}`}
           aria-disabled={saving}
           onClick={() => save("cancelled")}

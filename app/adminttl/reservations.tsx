@@ -26,18 +26,18 @@ export function Reservations({ rows, period }: { rows: StaffBooking[]; period: s
           Name or mobile number
           <input type="search" autoComplete="off" value={search} onChange={(event) => setSearch(event.target.value)} />
         </label>
-        <label>
-          Status
-          <select value={status} onChange={(event) => setStatus(event.target.value)}>
-            <option value="">All</option>
-            {STATUSES.map((value) => (
-              <option key={value} value={value}>
-                {statusLabel(value)}
-              </option>
+        <fieldset>
+          <legend>Status</legend>
+          <div className="chips">
+            {["", ...STATUSES].map((value) => (
+              <label key={value} className="choice">
+                <input type="radio" name="status" checked={status === value} onChange={() => setStatus(value)} />
+                {value ? statusLabel(value) : "All"}
+              </label>
             ))}
-          </select>
-        </label>
-        <label>
+          </div>
+        </fieldset>
+        <label className="food-filter">
           Food
           <select value={food} onChange={(event) => setFood(event.target.value)}>
             <option value="">All</option>
