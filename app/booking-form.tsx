@@ -20,6 +20,8 @@ import {
 } from "../lib/booking.ts";
 import { BOOKING, CAFE } from "../lib/config.ts";
 import { EVENT } from "./cafe-info.ts";
+import { celebrate } from "./fireworks.ts";
+import { LaidTable } from "./laid-table.tsx";
 import { OwnersPicks } from "./owners-picks.tsx";
 
 type Saved = Omit<Booking, "name" | "phone"> & { reference: string };
@@ -255,6 +257,7 @@ export function BookingForm({ serverNow, open }: { serverNow: number; open: bool
               +
             </button>
           </div>
+          <LaidTable guests={guests} veg={veg} nonVeg={nonVeg} party={party} />
         </fieldset>
 
         <fieldset className="row" aria-describedby="date-error">
@@ -455,6 +458,7 @@ function Received({ saved }: { saved: Saved }) {
   useEffect(() => {
     heading.current?.focus();
     window.scrollTo(0, 0);
+    celebrate();
     // The booking is already saved. If picks can't load, the receipt simply leaves them out.
     fetch("/api/picks", { signal: AbortSignal.timeout(8000) })
       .then((response) => (response.ok ? response.json() : null))

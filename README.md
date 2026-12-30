@@ -58,7 +58,7 @@ Everything is in `lib/config.ts`, used by both the form and the server: weekly h
 
 ## Change the landing page
 
-The hours, address, phone, tagline and cuisines shown around the form are in `app/cafe-info.ts`. The New Year's Eve offer is there too, as `EVENT`, and leaves the page by itself at 1 AM on 1 January. `/book#new-year` opens the form with 31 December chosen. They are text only and don't change booking rules, so update both files when the hours change. The styles are in `app/landing.css` and apply only to the guest page. The dashboard's are in `app/adminttl/admin.css`. Both share the colours in `app/brand.css` and the typefaces in `app/fonts.ts`.
+The hours, address, phone, tagline and cuisines shown around the form are in `app/cafe-info.ts`. The New Year's Eve offer is there too, as `EVENT`, and leaves the page by itself at 1 AM on 1 January, together with the countdown, the fireworks over the café, the dancers and the practice Tambola round. `/book#new-year` opens the form with 31 December chosen. They are text only and don't change booking rules, so update both files when the hours change. The styles are in `app/landing.css`, with everything that moves in `app/alive.css`, and apply only to the guest page. The dashboard's are in `app/adminttl/admin.css`. Both share the colours in `app/brand.css` and the typefaces in `app/fonts.ts`.
 
 ## Before launch
 

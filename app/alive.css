@@ -1,0 +1,649 @@
+/* What moves on the guest page. Resting styles are in landing.css. Most of it answers a tap.
+   Everything that moves by itself sits in the last block, for guests who haven't asked for less motion. */
+
+/* Sky */
+
+.sky {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: min(100%, 52rem);
+  pointer-events: none;
+}
+
+.celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sky-hint {
+  display: none;
+  margin-top: 0.5rem;
+  color: var(--gold);
+}
+
+.landing:has(.received) .sky {
+  display: none;
+}
+
+/* The ticket, in two pieces so the end can tear off */
+
+.landing .ticket {
+  position: relative;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 14px 24px rgb(1 26 18 / 0.5));
+}
+
+.ticket-main,
+.landing .ticket-stub {
+  --bite: 11px;
+  padding: 1.5rem 1.6rem 1.35rem;
+  background: var(--paper);
+}
+
+.ticket-main {
+  border-radius: 14px 14px 0 0;
+  -webkit-mask: radial-gradient(circle at 0 100%, transparent var(--bite), #000 calc(var(--bite) + 0.5px)) left / calc(50% + 1px) calc(100% + 1px) no-repeat,
+    radial-gradient(circle at 100% 100%, transparent var(--bite), #000 calc(var(--bite) + 0.5px)) right / calc(50% + 1px) calc(100% + 1px) no-repeat;
+  mask: radial-gradient(circle at 0 100%, transparent var(--bite), #000 calc(var(--bite) + 0.5px)) left / calc(50% + 1px) calc(100% + 1px) no-repeat,
+    radial-gradient(circle at 100% 100%, transparent var(--bite), #000 calc(var(--bite) + 0.5px)) right / calc(50% + 1px) calc(100% + 1px) no-repeat;
+}
+
+.landing .ticket-stub {
+  margin: 0;
+  border: 0;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(90deg, rgb(4 59 41 / 0.45) 58%, transparent 0) 18px 0 / 12px 2px repeat-x content-box,
+    var(--paper);
+  background-origin: border-box;
+  background-clip: border-box;
+  -webkit-mask: radial-gradient(circle at 0 0, transparent var(--bite), #000 calc(var(--bite) + 0.5px)) left / calc(50% + 1px) calc(100% + 1px) no-repeat,
+    radial-gradient(circle at 100% 0, transparent var(--bite), #000 calc(var(--bite) + 0.5px)) right / calc(50% + 1px) calc(100% + 1px) no-repeat;
+  mask: radial-gradient(circle at 0 0, transparent var(--bite), #000 calc(var(--bite) + 0.5px)) left / calc(50% + 1px) calc(100% + 1px) no-repeat,
+    radial-gradient(circle at 100% 0, transparent var(--bite), #000 calc(var(--bite) + 0.5px)) right / calc(50% + 1px) calc(100% + 1px) no-repeat;
+  transform-origin: 0 0;
+}
+
+.countdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.7rem;
+  margin-top: 0.5rem;
+  color: #8c3a22;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label,
+.on-now {
+  font-weight: 600;
+}
+
+.countdown-label {
+  flex-basis: 100%;
+}
+
+.on-now {
+  margin-top: 0.5rem;
+  color: #8c3a22;
+}
+
+.countdown-part {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  overflow: clip;
+}
+
+.countdown-part b {
+  display: inline-block;
+  font: 700 1.625rem/1.15 var(--font-display), "Arial Narrow", sans-serif;
+}
+
+/* The guest's table */
+
+.laid-table {
+  --seat: min(2.1rem, calc((100vw - 2.5rem) / var(--most)));
+  position: relative;
+  display: grid;
+  gap: calc(var(--seat) * 0.12);
+  justify-items: center;
+  align-content: center;
+  height: calc(var(--seat) * 3.9);
+  margin-top: 1.1rem;
+}
+
+.board {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(max(var(--across) + 0.5, 2.2) * var(--seat));
+  height: calc(var(--seat) * 2.1);
+  border-radius: calc(var(--seat) * 0.55);
+  background: #7a4a22;
+  box-shadow: inset 0 0 0 2px rgb(255 226 162 / 0.3), 0 6px 14px rgb(4 59 41 / 0.25);
+  translate: -50% -50%;
+  transition: width 320ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.seats {
+  position: relative;
+  display: flex;
+  height: calc(var(--seat) * 1.6);
+}
+
+.seats + .seats {
+  rotate: 180deg;
+}
+
+.seat {
+  position: relative;
+  width: var(--seat);
+}
+
+.chair,
+.plate {
+  position: absolute;
+  left: 50%;
+  border-radius: 50%;
+  translate: -50% 0;
+}
+
+.chair {
+  top: 0;
+  width: calc(var(--seat) * 0.72);
+  height: calc(var(--seat) * 0.72);
+  border-radius: 45% 45% 30% 30%;
+  background: var(--green);
+}
+
+/* Party hats, seen from above */
+.laid-table[data-party] .chair {
+  background: radial-gradient(circle at 50% 55%, #fff3cf 0 9%, #c2442f 10% 24%, var(--gold) 25% 40%, transparent 41%), var(--green);
+}
+
+.plate {
+  bottom: calc(var(--seat) * 0.12);
+  width: calc(var(--seat) * 0.6);
+  height: calc(var(--seat) * 0.6);
+  background: radial-gradient(circle, var(--food, transparent) 0 34%, transparent 36%), var(--paper);
+  box-shadow: inset 0 0 0 1.5px rgb(4 59 41 / 0.25);
+}
+
+.plate[data-dish="veg"] {
+  --food: #3f8f4c;
+}
+
+.plate[data-dish="nonveg"] {
+  --food: #b5432b;
+}
+
+/* Tambola */
+
+.tambola {
+  display: grid;
+  gap: 2rem;
+  padding: 4.5rem var(--gutter);
+  background: #5d1f1a;
+}
+
+.tambola-words p {
+  max-width: 30em;
+  margin-top: 1rem;
+  text-wrap: pretty;
+}
+
+.tambola-game {
+  display: grid;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 34rem;
+}
+
+.caller {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 92px;
+}
+
+.ball-slot {
+  flex: none;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: #3f1210;
+  box-shadow: inset 0 5px 14px rgb(0 0 0 / 0.45);
+}
+
+.ball {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.75) 0 7%, transparent 20%), var(--ball);
+}
+
+.ball b {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--green);
+  font: 700 2rem/1 var(--font-display), "Arial Narrow", sans-serif;
+}
+
+.ball-waiting {
+  background: none;
+  color: rgb(237 228 211 / 0.5);
+  font: 700 2.5rem/1 var(--font-display), "Arial Narrow", sans-serif;
+}
+
+.caller-line {
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.caller-line strong {
+  display: block;
+  font: 700 1.625rem/1.15 var(--font-display), "Arial Narrow", sans-serif;
+}
+
+.tambola-ticket {
+  width: 100%;
+  border: 6px solid var(--paper);
+  border-radius: 8px;
+  border-collapse: separate;
+  border-spacing: 1px;
+  background: #b99a68;
+  color: var(--green);
+  table-layout: fixed;
+  box-shadow: 0 12px 26px rgb(30 6 4 / 0.45);
+}
+
+.tambola-ticket td {
+  position: relative;
+  height: clamp(2.35rem, 11vw, 3.5rem);
+  padding: 0;
+  background: #e9cd98;
+  font: 700 clamp(1.125rem, 5.4vw, 1.625rem) / 1 var(--font-display), "Arial Narrow", sans-serif;
+  text-align: center;
+}
+
+.tambola-ticket td:not(:empty) {
+  background: var(--paper);
+}
+
+.tambola-ticket td::after {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: clamp(1.9rem, 9vw, 2.8rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #2f8f5b;
+  content: "";
+  mix-blend-mode: multiply;
+  opacity: 0;
+  scale: 2;
+  translate: -50% -50%;
+  transition: opacity 120ms, scale 260ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.tambola-ticket td[data-marked]::after {
+  opacity: 0.62;
+  scale: 1;
+}
+
+.tambola-ticket tr[data-won] td {
+  background: #ffd97f;
+}
+
+.tambola-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.gold-button,
+.plain-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 1.75rem;
+  border: 0;
+  border-radius: 28px;
+  background: var(--gold);
+  color: #01231a;
+  font: 700 1.375rem/1 var(--font-display), "Arial Narrow", sans-serif;
+  text-decoration: none;
+  user-select: none;
+}
+
+.plain-button {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--gold);
+  color: var(--cream);
+}
+
+/* A booking button that stays in reach on phones */
+
+.book-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  padding: 1.5rem var(--gutter) max(1rem, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgb(1 26 18 / 0.85) 60%);
+  pointer-events: none;
+  translate: 0 100%;
+  visibility: hidden;
+}
+
+.book-bar[data-shown] {
+  translate: none;
+  visibility: visible;
+}
+
+.book-bar a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  border-radius: 28px;
+  background: var(--gold);
+  box-shadow: 0 6px 20px rgb(1 26 18 / 0.6);
+  color: #01231a;
+  font: 700 1.375rem/1 var(--font-display), "Arial Narrow", sans-serif;
+  pointer-events: auto;
+  text-decoration: none;
+}
+
+.landing:has(.received) .book-bar {
+  display: none;
+}
+
+.landing .find-us {
+  padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1100px) {
+  .book-bar {
+    display: none;
+  }
+
+  .landing .find-us {
+    padding-bottom: 3rem;
+  }
+
+  .tambola {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+    align-items: center;
+    gap: 5rem;
+    padding: 6rem max(3rem, (100vw - 1240px) / 2);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky-hint {
+    display: block;
+  }
+
+  .book-link,
+  .ticket-link,
+  .gold-button,
+  .plain-button,
+  .book-bar a {
+    transition: transform 90ms ease-out;
+  }
+
+  :is(.book-link, .ticket-link, .gold-button, .plain-button, .book-bar a):active {
+    transform: scale(0.96);
+  }
+
+  .book-bar {
+    transition: translate 260ms cubic-bezier(0.2, 0.9, 0.3, 1), visibility 260ms;
+  }
+
+  /* Answers to a tap */
+
+  .ticket[data-torn] .ticket-stub {
+    animation: tear 1500ms cubic-bezier(0.4, 0, 0.6, 1);
+  }
+
+  @keyframes tear {
+    18% {
+      transform: rotate(3.5deg);
+    }
+    55%,
+    80% {
+      opacity: 0;
+      transform: translate(18px, 150px) rotate(15deg);
+    }
+    81% {
+      opacity: 0;
+      transform: none;
+    }
+  }
+
+  .seat {
+    animation: take-seat 340ms cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  }
+
+  @keyframes take-seat {
+    from {
+      opacity: 0;
+      transform: translateY(-14px) scale(0.6);
+    }
+  }
+
+  .plate[data-dish] {
+    animation: serve 260ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  @keyframes serve {
+    from {
+      transform: scale(0.7);
+    }
+  }
+
+  .ball:not(.ball-waiting) {
+    animation: drop 520ms cubic-bezier(0.3, 0.7, 0.4, 1);
+  }
+
+  @keyframes drop {
+    0% {
+      transform: translateY(-120px) rotate(-200deg);
+      opacity: 0;
+    }
+    55% {
+      transform: translateY(0) rotate(0);
+      opacity: 1;
+    }
+    75% {
+      transform: translateY(-12px) rotate(8deg);
+    }
+  }
+
+  .countdown-part b {
+    animation: roll 260ms ease-out;
+  }
+
+  @keyframes roll {
+    from {
+      transform: translateY(-60%);
+      opacity: 0;
+    }
+  }
+
+  .landing .received {
+    animation: print 700ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+
+  @keyframes print {
+    from {
+      clip-path: inset(0 0 100%);
+      transform: translateY(-2rem);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  /* Life inside the café. Small, slow, and only behind the glass. */
+
+  .lamp,
+  .sway,
+  .strum,
+  .dancer,
+  .head {
+    transform-box: view-box;
+    animation: 3s ease-in-out infinite alternate;
+  }
+
+  .lamp {
+    transform-origin: 81px 0;
+    animation-name: swing;
+    animation-duration: 3.4s;
+  }
+
+  .sway {
+    transform-origin: 81px 178px;
+    animation-name: swing;
+    animation-duration: 1.6s;
+  }
+
+  .strum {
+    transform-origin: 58px 100px;
+    animation-name: strum;
+    animation-duration: 0.4s;
+  }
+
+  .head {
+    transform-origin: 28px 122px;
+    animation-name: nod;
+    animation-duration: 1.3s;
+  }
+
+  .head-late {
+    transform-origin: 134px 122px;
+    animation-delay: -0.9s;
+    animation-duration: 1.7s;
+  }
+
+  .dancer {
+    transform-origin: 55px 178px;
+    animation-name: dance;
+    animation-duration: 0.8s;
+  }
+
+  .dancer-late {
+    transform-origin: 112px 178px;
+    animation-delay: -0.4s;
+  }
+
+  @keyframes swing {
+    from {
+      transform: rotate(-2.2deg);
+    }
+    to {
+      transform: rotate(2.2deg);
+    }
+  }
+
+  @keyframes strum {
+    from {
+      transform: rotate(-3deg);
+    }
+    to {
+      transform: rotate(5deg);
+    }
+  }
+
+  @keyframes nod {
+    from {
+      transform: rotate(-3deg);
+    }
+    to {
+      transform: rotate(5deg);
+    }
+  }
+
+  @keyframes dance {
+    from {
+      transform: rotate(-4deg);
+    }
+    to {
+      transform: rotate(4deg) translateY(-4px);
+    }
+  }
+
+  .steam {
+    animation: steam 2.6s ease-in-out infinite;
+  }
+
+  @keyframes steam {
+    0% {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-7px);
+    }
+  }
+
+  .note {
+    animation: rise 3.6s ease-out infinite;
+  }
+
+  .note-late {
+    animation-delay: -1.8s;
+  }
+
+  @keyframes rise {
+    0% {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    25% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-34px);
+    }
+  }
+
+  /* Letter tiles are laid down as they scroll into view, where the browser supports it. */
+  @supports (animation-timeline: view()) {
+    .tile-row span {
+      animation: lay-tile linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+
+    .tile-row span:nth-child(even) {
+      animation-range: entry 20% cover 38%;
+    }
+
+    @keyframes lay-tile {
+      from {
+        opacity: 0;
+        transform: translateY(-1.4rem) rotate(-14deg) scale(1.25);
+      }
+    }
+  }
+}

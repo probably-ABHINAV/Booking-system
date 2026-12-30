@@ -18,6 +18,7 @@ import {
 } from "../lib/booking.ts";
 import { EVENT, eventIsOn } from "../app/cafe-info.ts";
 import { BOOKING } from "../lib/config.ts";
+import { fullRow, makeBag, makeTicket } from "../lib/tambola.ts";
 
 const DAY_RULE = { open: "10:00", lastRequest: "21:00" };
 const rules = { ...BOOKING, weekly: Array(7).fill(DAY_RULE), overrides: {} };
@@ -127,4 +128,21 @@ test("the New Year offer can be booked from its start, and ends at 1 AM", () => 
   assert.ok(eventIsOn(indiaNow(now)));
   assert.ok(eventIsOn(indiaNow(ist("2027-01-01T00:59"))));
   assert.ok(!eventIsOn(indiaNow(ist("2027-01-01T01:00"))));
+});
+
+test("Tambola tickets follow the rules and every round can be finished", () => {
+  for (let i = 0; i < 300; i++) {
+    const ticket = makeTicket();
+    for (const row of ticket) assert.equal(row.filter(Boolean).length, 5);
+    for (let c = 0; c < 9; c++) {
+      const column = ticket.map((row) => row[c]).filter(Boolean);
+      assert.ok(column.length > 0);
+      assert.deepEqual(column, [...column].sort((a, b) => a - b));
+      for (const n of column) assert.ok(n >= (c === 0 ? 1 : c * 10) && n <= (c === 8 ? 90 : c * 10 + 9));
+    }
+    const bag = makeBag(ticket, 9);
+    assert.equal(new Set(bag).size, 24);
+    assert.equal(fullRow(ticket, []), -1);
+    assert.ok(fullRow(ticket, bag) >= 0);
+  }
 });

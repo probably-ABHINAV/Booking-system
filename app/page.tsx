@@ -3,66 +3,49 @@ import { indiaNow } from "../lib/booking.ts";
 import { CAFE } from "../lib/config.ts";
 import { bookingOpen } from "../lib/server.ts";
 import { BookingForm } from "./booking-form.tsx";
+import { BookBar } from "./book-bar.tsx";
 import { Badge, Wordmark } from "./brand.tsx";
 import { StringLights, UpperFloor } from "./cafe-front.tsx";
 import { CUISINES, EVENT, INFO, eventIsOn } from "./cafe-info.ts";
 import { brandFonts } from "./fonts.ts";
+import { Sky, Ticket } from "./new-year.tsx";
+import { Tambola } from "./tambola.tsx";
 import "./brand.css";
 import "./landing.css";
+import "./alive.css";
 
 export const dynamic = "force-dynamic";
 export const viewport: Viewport = { themeColor: "#01231a", viewportFit: "cover" };
 
-function NewYear() {
-  return (
-    <section className="ticket" aria-labelledby="ticket-title">
-      <h2 id="ticket-title">{EVENT.title}</h2>
-      <p className="ticket-when">{EVENT.when}</p>
-      <dl>
-        {EVENT.offers.map(({ name, price, includes }) => (
-          <div key={name}>
-            <dt>{name}</dt>
-            <dd>
-              <strong>{price}</strong> per person
-              <span>{includes}</span>
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <div className="ticket-stub">
-        <p>
-          {EVENT.fun} <strong>{EVENT.alcohol}</strong>
-        </p>
-        <a className="ticket-link" href={EVENT.hash}>
-          {EVENT.book}
-        </a>
-      </div>
-    </section>
-  );
-}
-
 export default function Page() {
   const now = Date.now();
   const india = indiaNow(new Date(now));
+  const newYear = eventIsOn(india);
   const lateNights = india.date <= INFO.lateNights.until ? INFO.lateNights.text : "";
 
   return (
     <div className={`landing ${brandFonts}`}>
       <main>
         <div className="evening">
+          {newYear ? <Sky /> : null}
           <StringLights />
 
           <section className="welcome">
             <p className="tagline">
               <span>{INFO.tagline[0]}</span> <span>{INFO.tagline[1]}</span>
             </p>
-            <a className="book-link" href="#book">
+            <a className="book-link" href="#book" data-book>
               Book a table
             </a>
             <p className="welcome-note">
               Open {INFO.hours}.{lateNights ? ` ${lateNights}.` : ""}
             </p>
-            {eventIsOn(india) ? <NewYear /> : null}
+            {newYear ? (
+              <>
+                <p className="sky-hint">Tap the sky for fireworks.</p>
+                <Ticket serverNow={now} />
+              </>
+            ) : null}
           </section>
 
           <div className="building">
@@ -70,7 +53,7 @@ export default function Page() {
               <Wordmark className="sign-name" />
               <p>{INFO.signOff}</p>
             </div>
-            <UpperFloor />
+            <UpperFloor party={newYear} />
             <div className="doorway" id="book">
               <span id={EVENT.hash.slice(1)} className="ticket-target" />
               <Badge className="door-badge" />
@@ -78,6 +61,8 @@ export default function Page() {
             </div>
           </div>
         </div>
+
+        {newYear ? <Tambola /> : null}
 
         <section className="table-talk">
           <div>
@@ -141,6 +126,8 @@ export default function Page() {
           <Badge /> {INFO.signOff}
         </p>
       </footer>
+
+      <BookBar href={newYear ? EVENT.hash : "#book"} label={newYear ? EVENT.book : "Book a table"} />
     </div>
   );
 }
