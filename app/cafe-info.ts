@@ -18,11 +18,11 @@ export const INFO = {
 // guests can request come from lib/config.ts. It leaves the page by itself once the night is over.
 export const EVENT = {
   date: "2026-12-31",
-  from: "17:00", // the first party time, so the form can show these first
+  from: "20:00", // the first party time, so the form can show these first
   ends: "2027-01-01 01:00", // in Asia/Kolkata
   hash: "#new-year", // /book#new-year opens the form with the date already chosen
   title: "New Year’s Eve, unlimited food",
-  when: "31\u00a0December, 5\u00a0PM to 1\u00a0AM",
+  when: "31\u00a0December, 8\u00a0PM to 1\u00a0AM",
   offers: [
     { name: "Veg", price: "₹299", includes: "10+\u00a0food\u00a0items &\u00a0drinks" },
     { name: "Non-veg", price: "₹499", includes: "10+\u00a0food\u00a0items &\u00a0drinks" },
