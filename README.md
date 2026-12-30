@@ -58,7 +58,7 @@ Everything is in `lib/config.ts`, used by both the form and the server: weekly h
 
 ## Change the landing page
 
-The hours, address, phone, tagline and cuisines shown around the form are in `app/cafe-info.ts`. They are text only and don't change booking rules, so update both files when the hours change. The styles are in `app/landing.css` and apply only to the guest page. The dashboard's are in `app/adminttl/admin.css`. Both share the colours in `app/brand.css` and the typefaces in `app/fonts.ts`.
+The hours, address, phone, tagline and cuisines shown around the form are in `app/cafe-info.ts`. The New Year's Eve offer is there too, as `EVENT`, and leaves the page by itself at 1 AM on 1 January. `/book#new-year` opens the form with 31 December chosen. They are text only and don't change booking rules, so update both files when the hours change. The styles are in `app/landing.css` and apply only to the guest page. The dashboard's are in `app/adminttl/admin.css`. Both share the colours in `app/brand.css` and the typefaces in `app/fonts.ts`.
 
 ## Before launch
 
@@ -67,6 +67,7 @@ Confirmed by the café on 30 December 2026:
 - Open 10 AM to 10 PM every day, and until 1 AM on the nights of 31 December and 1 January.
 - Last request at 9 PM, or 11:30 PM on 31 December and 1 January.
 - Up to 20 guests per request, 30-minute slots, and 14 days ahead including today.
+- New Year's Eve offer, 5 PM to 1 AM: unlimited veg at ₹299 (10 food items, 3 soft drinks) or non-veg at ₹499 (14 food items, 3 soft drinks), per person. Live music, Tambola and more games. No alcohol served.
 - Phone: +91 85100 39809, the number in the Instagram bio. Google, the current website, Zomato and Magicpin still show +91 70116 48461, and the website still says 11:30 PM closing. The café should update them.
 
 The café needs to decide or confirm:

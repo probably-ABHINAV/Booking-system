@@ -5,7 +5,7 @@ import { bookingOpen } from "../lib/server.ts";
 import { BookingForm } from "./booking-form.tsx";
 import { Badge, Wordmark } from "./brand.tsx";
 import { StringLights, UpperFloor } from "./cafe-front.tsx";
-import { CUISINES, INFO } from "./cafe-info.ts";
+import { CUISINES, EVENT, INFO, eventIsOn } from "./cafe-info.ts";
 import { brandFonts } from "./fonts.ts";
 import "./brand.css";
 import "./landing.css";
@@ -13,9 +13,38 @@ import "./landing.css";
 export const dynamic = "force-dynamic";
 export const viewport: Viewport = { themeColor: "#01231a", viewportFit: "cover" };
 
+function NewYear() {
+  return (
+    <section className="ticket" aria-labelledby="ticket-title">
+      <h2 id="ticket-title">{EVENT.title}</h2>
+      <p className="ticket-when">{EVENT.when}</p>
+      <dl>
+        {EVENT.offers.map(({ name, price, includes }) => (
+          <div key={name}>
+            <dt>{name}</dt>
+            <dd>
+              <strong>{price}</strong> per person
+              <span>{includes}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div className="ticket-stub">
+        <p>
+          {EVENT.fun} <strong>{EVENT.alcohol}</strong>
+        </p>
+        <a className="ticket-link" href={EVENT.hash}>
+          {EVENT.book}
+        </a>
+      </div>
+    </section>
+  );
+}
+
 export default function Page() {
   const now = Date.now();
-  const lateNights = indiaNow(new Date(now)).date <= INFO.lateNights.until ? INFO.lateNights.text : "";
+  const india = indiaNow(new Date(now));
+  const lateNights = india.date <= INFO.lateNights.until ? INFO.lateNights.text : "";
 
   return (
     <div className={`landing ${brandFonts}`}>
@@ -33,6 +62,7 @@ export default function Page() {
             <p className="welcome-note">
               Open {INFO.hours}.{lateNights ? ` ${lateNights}.` : ""}
             </p>
+            {eventIsOn(india) ? <NewYear /> : null}
           </section>
 
           <div className="building">
@@ -42,6 +72,7 @@ export default function Page() {
             </div>
             <UpperFloor />
             <div className="doorway" id="book">
+              <span id={EVENT.hash.slice(1)} className="ticket-target" />
               <Badge className="door-badge" />
               <BookingForm serverNow={now} open={bookingOpen()} />
             </div>

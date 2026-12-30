@@ -19,6 +19,7 @@ import {
   type Picks,
 } from "../lib/booking.ts";
 import { BOOKING, CAFE } from "../lib/config.ts";
+import { EVENT } from "./cafe-info.ts";
 import { OwnersPicks } from "./owners-picks.tsx";
 
 type Saved = Omit<Booking, "name" | "phone"> & { reference: string };
@@ -37,6 +38,28 @@ export function BookingForm({ serverNow, open }: { serverNow: number; open: bool
     const offset = serverNow - Date.now();
     const timer = setInterval(() => setNow(Date.now() + offset), 15_000);
     return () => clearInterval(timer);
+  }, [serverNow]);
+
+  // The New Year ticket links here. It chooses the date, and the guest chooses the rest.
+  useEffect(() => {
+    const chooseEvent = () => {
+      if (location.hash !== EVENT.hash || !openDates(new Date(serverNow)).includes(EVENT.date)) return;
+      setPicking(false);
+      setChosenDate(EVENT.date);
+      setChosenTime("");
+      setErrors({});
+    };
+    // A second tap on the same link doesn't change the hash, so listen for the tap as well.
+    const onClick = (event: MouseEvent) => {
+      if ((event.target as Element).closest?.(`a[href="${EVENT.hash}"]`)) setTimeout(chooseEvent);
+    };
+    chooseEvent();
+    addEventListener("hashchange", chooseEvent);
+    document.addEventListener("click", onClick);
+    return () => {
+      removeEventListener("hashchange", chooseEvent);
+      document.removeEventListener("click", onClick);
+    };
   }, [serverNow]);
 
   const clock = new Date(now);
@@ -77,7 +100,10 @@ export function BookingForm({ serverNow, open }: { serverNow: number; open: bool
   const slots = slotsFor(date, clock);
   // A time only counts for the day it was chosen on.
   const time = date === chosenDate && slots.includes(chosenTime) ? chosenTime : "";
-  const visible = allTimes ? slots : slots.slice(0, 6);
+  // On New Year's Eve the party times come first. Earlier ones are under More times.
+  const party = date === EVENT.date;
+  const first = (party ? slots.filter((slot) => slot >= EVENT.from) : slots).slice(0, 6);
+  const visible = allTimes || (time && !first.includes(time)) ? slots : first;
   const nextOpen = dates.find((d) => d > date) ?? dates[0];
   const timeError =
     errors.time ?? (chosenTime && !time ? `${formatTime(chosenTime)} is no longer available. Choose another time.` : "");
@@ -313,13 +339,15 @@ export function BookingForm({ serverNow, open }: { serverNow: number; open: bool
                 className="text-button"
                 onClick={() => {
                   // Carry keyboard focus on to the first time that was hidden.
+                  const hidden = slots.find((slot) => !visible.includes(slot));
                   flushSync(() => setAllTimes(true));
-                  form.current?.querySelectorAll<HTMLElement>('input[name="time"]')[6]?.focus();
+                  form.current?.querySelector<HTMLElement>(`input[name="time"][value="${hidden}"]`)?.focus();
                 }}
               >
                 More times
               </button>
             ) : null}
+            {party ? <p className="party-note">The New Year offer starts at {formatTime(EVENT.from)}.</p> : null}
           </fieldset>
         ) : null}
 
@@ -355,7 +383,12 @@ export function BookingForm({ serverNow, open }: { serverNow: number; open: bool
               Non-veg
             </label>
           </div>
-          <p id="food-help">Select both for a mixed group.</p>
+          <p id="food-help">
+            Select both for a mixed group.
+            {party
+              ? ` New Year offer: ${EVENT.offers.map(({ name, price }) => `${name} ${price}`).join(", ")} per person.`
+              : ""}
+          </p>
         </fieldset>
 
         <div className="row">

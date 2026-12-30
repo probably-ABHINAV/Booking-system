@@ -16,6 +16,7 @@ import {
   slotsFor,
   totals,
 } from "../lib/booking.ts";
+import { EVENT, eventIsOn } from "../app/cafe-info.ts";
 import { BOOKING } from "../lib/config.ts";
 
 const DAY_RULE = { open: "10:00", lastRequest: "21:00" };
@@ -116,4 +117,14 @@ test("picks", () => {
   assert.deepEqual(picksFor(picks, true, false), { vegItem: "Pizza", nonVegItem: "", message: "Hi" });
   assert.deepEqual(picksFor(picks, false, true), { vegItem: "", nonVegItem: "Burger", message: "Hi" });
   assert.deepEqual(picksFor(picks, true, true), picks);
+});
+
+test("the New Year offer can be booked from its start, and ends at 1 AM", () => {
+  const now = ist("2026-12-30T09:00");
+  const slots = slotsFor(EVENT.date, now);
+  assert.ok(slots.includes(EVENT.from));
+  assert.equal(slots.at(-1), "23:30");
+  assert.ok(eventIsOn(indiaNow(now)));
+  assert.ok(eventIsOn(indiaNow(ist("2027-01-01T00:59"))));
+  assert.ok(!eventIsOn(indiaNow(ist("2027-01-01T01:00"))));
 });
