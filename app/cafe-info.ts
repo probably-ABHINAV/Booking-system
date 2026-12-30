@@ -25,7 +25,7 @@ export const EVENT = {
   when: "31\u00a0December, 5\u00a0PM to 1\u00a0AM",
   offers: [
     { name: "Veg", price: "₹299", includes: "10+\u00a0food\u00a0items &\u00a0drinks" },
-    { name: "Non-veg", price: "₹499", includes: "14+\u00a0food\u00a0items &\u00a0drinks" },
+    { name: "Non-veg", price: "₹499", includes: "10+\u00a0food\u00a0items &\u00a0drinks" },
   ],
   fun: "Live music, Tambola and more games.",
   alcohol: "No alcohol served.",
