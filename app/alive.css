@@ -475,13 +475,12 @@
   }
 
   .countdown-part b {
-    animation: roll 260ms ease-out;
+    animation: roll 180ms ease-out;
   }
 
   @keyframes roll {
     from {
-      transform: translateY(-60%);
-      opacity: 0;
+      transform: translateY(-22%);
     }
   }
 
